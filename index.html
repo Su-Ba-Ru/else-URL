@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>準備中 / Đang xây dựng</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+      background: linear-gradient(-45deg, #ff416c, #ff4b2b, #1e90ff, #6a11cb);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="icon">⚠️</div>
+  <h1 data-ja="このページは現在準備中です。" data-vi="Trang này đang trong quá trình hoàn thiện.">
+    このページは現在準備中です。
+  </h1>
+  <p data-ja="申し訳ありませんが、コンテンツはまだ完成していません。" 
+     data-vi="Xin lỗi, nội dung này chưa hoàn thiện.">
+    申し訳ありませんが、コンテンツはまだ完成していません。
+  </p>
+  <button onclick="window.history.back()" 
+          data-ja="前のページに戻る" 
+          data-vi="Quay lại trang trước">
+    前のページに戻る
+  </button>
+
+  <script>
+    // 言語自動判定（日本語 or ベトナム語）
+    const userLang = navigator.language.startsWith('vi') ? 'vi' : 'ja';
+    document.querySelectorAll('[data-ja][data-vi]').forEach(el => {
+      el.textContent = el.getAttribute(`data-${userLang}`);
+    });
+  </script>
+
+</body>
+</html>
